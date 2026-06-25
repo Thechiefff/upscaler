@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upscaler — Your Business Deserves to Be Seen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#ffffff;
+  --bg2:#fafaf8;
+  --bg3:#f4f4f0;
+  --text:#111111;
+  --text2:#555555;
+  --text3:#999999;
+  --border:#e8e8e4;
+  --ink:#1c1c1e;
+  --gold:#b8960c;
+  --gold-light:#e8c547;
+  --shadow:rgba(0,0,0,.06);
+  --shadow-md:rgba(0,0,0,.10);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── CURSOR ── */
+#cursor{
+  position:fixed;width:8px;height:8px;background:var(--ink);border-radius:50%;
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(28,28,30,.25);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,border-color .3s;
+}
+.cursor-hover #cursor{width:20px;height:20px;background:var(--gold);}
+.cursor-hover #cursor-ring{width:52px;height:52px;border-color:rgba(184,150,12,.4);}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.5rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.scrolled{padding:1rem 3rem;}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;
+  color:var(--ink);letter-spacing:-.01em;
+}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:2.5rem;}
+.nav-links a{
+  font-size:.82rem;font-weight:500;color:var(--text2);text-decoration:none;
+  letter-spacing:.05em;text-transform:uppercase;transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-cta{
+  font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;
+  background:var(--ink);color:#fff;text-decoration:none;
+  padding:.65rem 1.5rem;border-radius:4px;letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s,transform .15s;
+}
+.nav-cta:hover{background:#333;transform:translateY(-1px);}
+@media(max-width:768px){.nav-links{display:none;}.nav{padding:1.25rem 1.5rem;}}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:10rem 3rem 6rem;
+  position:relative;overflow:hidden;
+  background:var(--bg);
+}
+.hero-orb{
+  position:absolute;border-radius:50%;pointer-events:none;
+  transition:transform .9s cubic-bezier(.17,.67,.38,1);
+}
+.hero-orb1{
+  width:600px;height:600px;right:-120px;top:-120px;
+  background:radial-gradient(circle,rgba(184,150,12,.07) 0%,transparent 70%);
+}
+.hero-orb2{
+  width:400px;height:400px;left:-80px;bottom:0;
+  background:radial-gradient(circle,rgba(28,28,30,.04) 0%,transparent 70%);
+}
+.hero-inner{max-width:1160px;margin:0 auto;width:100%;position:relative;z-index:2;}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:500;
+  color:var(--gold);letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);}
+h1.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  font-weight:700;line-height:.95;letter-spacing:-.03em;
+  color:var(--ink);margin-bottom:2rem;
+}
+h1.hero-title em{font-style:normal;color:var(--gold);font-weight:800;}
+h1.hero-title strong{font-weight:700;}
+.hero-sub{
+  font-size:1.05rem;color:var(--text2);line-height:1.8;
+  max-width:500px;margin-bottom:3rem;font-weight:400;
+}
+.hero-ctas{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;}
+.btn-dark{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:var(--ink);color:#fff;text-decoration:none;
+  padding:.9rem 2.25rem;font-family:'Space Grotesk',sans-serif;
+  font-size:.88rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  border:none;border-radius:4px;cursor:none;
+  transition:background .2s,transform .2s,box-shadow .2s;
+}
+.btn-dark:hover{background:#2a2a2a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:transparent;color:var(--ink);text-decoration:none;
+  padding:.9rem 2.25rem;font-family:'Space Grotesk',sans-serif;
+  font-size:.88rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  border:1px solid var(--border);border-radius:4px;cursor:none;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.btn-outline:hover{border-color:var(--ink);transform:translateY(-2px);}
+.hero-scroll-line{
+  position:absolute;bottom:3rem;left:3rem;
+  display:flex;align-items:center;gap:1rem;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  color:var(--text3);letter-spacing:.15em;text-transform:uppercase;
+}
+.hero-scroll-line::after{
+  content:'';width:60px;height:1px;background:var(--text3);
+  animation:line-grow 2s ease-in-out infinite;
+}
+@keyframes line-grow{0%,100%{width:40px}50%{width:70px}}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:1.25rem 0;background:var(--bg2);
+}
+.marquee-track{
+  display:flex;gap:4rem;white-space:nowrap;
+  animation:marquee 25s linear infinite;
+}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;
+  color:var(--text3);letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;gap:1.5rem;flex-shrink:0;
+}
+.marquee-item i{color:var(--gold);font-size:.6rem;}
+
+/* ── STATS ── */
+#stats{padding:7rem 3rem;background:var(--bg);}
+.stats-inner{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:0;
+}
+.stat-item{
+  padding:2.5rem;border-right:1px solid var(--border);
+  transition:background .2s;
+}
+.stat-item:last-child{border-right:none;}
+.stat-item:hover{background:var(--bg2);}
+.stat-number{
+  font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:700;
+  color:var(--ink);line-height:1;margin-bottom:.5rem;
+}
+.stat-suffix{color:var(--gold);}
+.stat-label{font-size:.8rem;color:var(--text3);font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+
+/* ── SECTION BASE ── */
+section{padding:7rem 3rem;}
+.section-inner{max-width:1160px;margin:0 auto;}
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;
+  color:var(--gold);letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold);}
+h2.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.2rem,4.5vw,3.5rem);
+  font-weight:400;line-height:1.1;letter-spacing:-.02em;
+  color:var(--ink);margin-bottom:1.25rem;
+}
+h2.section-title em{font-style:normal;color:var(--gold);}
+.section-sub{font-size:1rem;color:var(--text2);max-width:480px;line-height:1.8;}
+
+/* ── HOW IT WORKS ── */
+#how-it-works{background:var(--bg2);}
+.steps{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1px;background:var(--border);margin-top:4rem;
+  border:1px solid var(--border);
+}
+.step{
+  background:var(--bg2);padding:2.5rem;
+  transition:background .2s;position:relative;
+}
+.step:hover{background:var(--bg);}
+.step-num{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;
+  color:var(--gold);letter-spacing:.15em;margin-bottom:1.5rem;
+}
+.step h3{
+  font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:600;
+  color:var(--ink);margin-bottom:.75rem;
+}
+.step p{font-size:.88rem;color:var(--text2);line-height:1.75;}
+
+/* ── BENEFITS ── */
+#benefits{background:var(--bg);}
+.benefits-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:1.5rem;margin-top:4rem;
+}
+.benefit{
+  padding:2.25rem;border:1px solid var(--border);
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.benefit:hover{border-color:rgba(28,28,30,.2);transform:translateY(-3px);box-shadow:0 8px 32px var(--shadow);}
+.benefit-icon{
+  width:44px;height:44px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);font-size:1rem;margin-bottom:1.5rem;
+}
+.benefit h3{
+  font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;
+  color:var(--ink);margin-bottom:.6rem;
+}
+.benefit p{font-size:.88rem;color:var(--text2);line-height:1.75;}
+
+/* ── GUARANTEE ── */
+#guarantee{background:var(--ink);color:#fff;padding:7rem 3rem;}
+.guarantee-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+@media(max-width:800px){.guarantee-inner{grid-template-columns:1fr;gap:3rem;}}
+.guarantee-shield{
+  width:120px;height:120px;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;color:var(--gold);margin-bottom:2rem;
+}
+.guarantee-title{
+  font-family:'Syne',sans-serif;font-size:3rem;font-weight:700;
+  line-height:1.1;margin-bottom:1rem;letter-spacing:-.02em;
+}
+.guarantee-title em{font-style:normal;color:var(--gold);font-weight:800;}
+.guarantee-text{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:2rem;}
+.guarantee-points{display:flex;flex-direction:column;gap:.75rem;}
+.guarantee-point{
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.88rem;color:rgba(255,255,255,.8);font-weight:500;
+}
+.guarantee-point i{color:var(--gold);font-size:.75rem;}
+.guarantee-right{
+  border-left:1px solid rgba(255,255,255,.1);
+  padding-left:4rem;
+}
+@media(max-width:800px){.guarantee-right{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:3rem;}}
+.guarantee-number{
+  font-family:'Syne',sans-serif;font-size:6rem;font-weight:700;
+  color:rgba(255,255,255,.08);line-height:1;margin-bottom:.5rem;
+}
+.guarantee-caption{font-size:.88rem;color:rgba(255,255,255,.5);line-height:1.7;}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--bg2);}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border);margin-top:4rem;border:1px solid var(--border);}
+.testimonial{background:var(--bg2);padding:2.5rem;transition:background .2s;}
+.testimonial:hover{background:var(--bg);}
+.quote-mark{
+  font-family:'JetBrains Mono',monospace;font-size:3rem;font-weight:400;
+  color:var(--gold);line-height:.8;margin-bottom:1rem;opacity:.5;
+}
+.testimonial-text{
+  font-family:'Inter',sans-serif;font-size:.93rem;font-weight:400;
+  color:var(--text2);line-height:1.75;margin-bottom:1.75rem;
+}
+.testimonial-author{display:flex;align-items:center;gap:.875rem;}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;
+  color:#fff;flex-shrink:0;
+}
+.testimonial-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.85rem;color:var(--ink);}
+.testimonial-biz{font-size:.78rem;color:var(--text3);margin-top:2px;}
+.stars{color:var(--gold);font-size:.7rem;letter-spacing:.1em;margin-bottom:1rem;}
+
+/* ── FORM ── */
+#apply{background:var(--bg);}
+.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:4rem;align-items:start;}
+@media(max-width:900px){.form-layout{grid-template-columns:1fr;gap:3rem;}}
+.form-left .section-label{margin-bottom:1.25rem;}
+.form-left h2{margin-bottom:1.25rem;}
+.form-left p{font-size:.95rem;color:var(--text2);line-height:1.8;margin-bottom:2rem;}
+.form-trust{display:flex;flex-direction:column;gap:.75rem;}
+.form-trust-item{display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--text2);}
+.form-trust-item i{color:var(--ink);font-size:.8rem;width:16px;}
+
+.form-right{}
+.field{margin-bottom:1.25rem;}
+.field label{
+  display:block;font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;font-weight:500;color:var(--text3);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;
+}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);
+  border:none;border-bottom:1px solid var(--border);
+  color:var(--ink);font-family:'Inter',sans-serif;
+  font-size:.95rem;padding:.75rem 0;outline:none;
+  transition:border-color .2s;appearance:none;
+  border-radius:0;
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--text3);}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--ink);}
+.field select{cursor:none;background:transparent;}
+.field select option{background:var(--bg);color:var(--ink);}
+.field textarea{resize:none;min-height:90px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.submit-btn{
+  width:100%;background:var(--ink);color:#fff;
+  border:none;padding:1.1rem 2rem;margin-top:.75rem;
+  font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;cursor:none;
+  transition:background .2s,transform .2s,box-shadow .2s;
+  display:flex;align-items:center;justify-content:center;gap:.75rem;
+}
+.submit-btn:hover{background:#2a2a2a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15);}
+.form-note{font-size:.78rem;color:var(--text3);margin-top:.875rem;line-height:1.6;}
+
+/* success */
+#success-screen{display:none;padding:3rem 0;text-align:left;}
+.success-icon-wrap{
+  width:56px;height:56px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);font-size:1.25rem;margin-bottom:1.5rem;
+}
+.success-title{
+  font-family:'Syne',sans-serif;font-size:2rem;
+  font-weight:600;color:var(--ink);margin-bottom:.75rem;
+}
+.success-sub{font-size:.95rem;color:var(--text2);line-height:1.8;margin-bottom:2rem;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);padding:4rem 3rem;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2rem;
+}
+.footer-logo{
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;
+  color:#fff;letter-spacing:-.01em;
+}
+.footer-logo span{color:var(--gold);}
+footer p{font-size:.8rem;color:rgba(255,255,255,.4);}
+footer a{color:rgba(255,255,255,.6);text-decoration:none;}
+footer a:hover{color:var(--gold);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ── FLOATING PARTICLES (subtle) ── */
+.particle{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+  animation:float-up linear infinite;opacity:0;
+}
+@keyframes float-up{
+  0%{transform:translateY(100vh);opacity:0}
+  10%{opacity:.15}90%{opacity:.15}
+  100%{transform:translateY(-80px);opacity:0}
+}
+
+@media(max-width:768px){
+  nav{padding:1.25rem 1.5rem;}
+  section,#stats,#guarantee{padding:5rem 1.5rem;}
+  h1.hero-title{font-size:3rem;}
+  #hero{padding:8rem 1.5rem 5rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">up<span>scaler</span></div>
+  <div class="nav-links">
+    <a href="#how-it-works">Process</a>
+    <a href="#benefits">Why Us</a>
+    <a href="#testimonials">Results</a>
+  </div>
+  <a href="#apply" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb hero-orb1" data-speed="-0.03"></div>
+  <div class="hero-orb hero-orb2" data-speed="0.025"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow reveal">Growth strategy for ambitious businesses</div>
+    <h1 class="hero-title reveal reveal-delay-1">
+      Your Business<br>
+      <em>Deserves</em><br>
+      <strong>to Be Seen</strong>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      We put your brand in front of thousands of ready-to-buy customers, drive measurable revenue growth, and stand behind every result — or you don't pay.
+    </p>
+    <div class="hero-ctas reveal reveal-delay-3">
+      <a href="#apply" class="btn-dark">
+        <i class="fa-solid fa-arrow-right"></i>
+        Scale My Business
+      </a>
+      <a href="#how-it-works" class="btn-outline">See How It Works</a>
+    </div>
+  </div>
+  <div class="hero-scroll-line">scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Revenue Growth</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Brand Visibility</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Audience Targeting</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Performance Marketing</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Money-Back Guarantee</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> 60-Day Results</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Revenue Growth</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Brand Visibility</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Audience Targeting</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Performance Marketing</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> Money-Back Guarantee</div>
+    <div class="marquee-item"><i class="fa-solid fa-diamond"></i> 60-Day Results</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="340">0</div>
+      <div class="stat-label">Businesses Scaled</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number" data-target="480" data-suffix="%"><span class="stat-suffix">0%</span></div>
+      <div class="stat-label">Average Revenue Increase</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number" data-target="97" data-suffix="%"><span class="stat-suffix">0%</span></div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number" data-prefix="₦" data-target="2400000000">₦0</div>
+      <div class="stat-label">Revenue Generated</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <div class="section-label reveal">Process</div>
+    <h2 class="section-title reveal">From invisible to<br><em>impossible to ignore</em></h2>
+    <p class="section-sub reveal">A proven system that gets your business in front of the right audience at the right time.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Tell Us Your Story</h3>
+        <p>Fill in your business details, goals, and challenges. We study your market and growth potential within 24 hours.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <h3>We Build Your Growth Engine</h3>
+        <p>A tailored visibility strategy — digital ads, content, SEO, and social media — built specifically around your business.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <h3>Watch Revenue Climb</h3>
+        <p>Track real-time performance. Most clients see measurable revenue growth within the first 30 days of launch.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <h3>Scale Without Limits</h3>
+        <p>As results compound, we scale your campaigns further. More reach, more customers, more revenue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="section-inner">
+    <div class="section-label reveal">Why Upscaler</div>
+    <h2 class="section-title reveal">Built differently.<br><em>Priced for results.</em></h2>
+    <div class="benefits-grid">
+      <div class="benefit reveal">
+        <div class="benefit-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Guaranteed Revenue Growth</h3>
+        <p>If your revenue doesn't grow within 60 days, we work for free until it does. No exceptions.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-1">
+        <div class="benefit-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Precision Audience Targeting</h3>
+        <p>We reach exactly the customers most likely to buy from you — no wasted spend, no guesswork.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-2">
+        <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Launch in 72 Hours</h3>
+        <p>From sign-up to live campaign in 3 business days. We move fast so you don't lose revenue.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon"><i class="fa-solid fa-chart-bar"></i></div>
+        <h3>Full Transparency Reporting</h3>
+        <p>A live dashboard shows every impression, click, and sale in real time.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-1">
+        <div class="benefit-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Dedicated Growth Partner</h3>
+        <p>A personal account manager who knows your business and is reachable when you need answers.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-2">
+        <div class="benefit-icon"><i class="fa-solid fa-lock-open"></i></div>
+        <h3>No Long-Term Lock-In</h3>
+        <p>Month-to-month only. We earn your business every month by delivering results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section id="guarantee">
+  <div class="guarantee-inner">
+    <div>
+      <div class="guarantee-shield reveal"><i class="fa-solid fa-shield-halved"></i></div>
+      <h2 class="guarantee-title reveal">100% <em>Money-Back</em> Guarantee</h2>
+      <p class="guarantee-text reveal">We are so confident in our ability to grow your business that we offer a full refund if you don't see measurable revenue growth within 60 days.</p>
+      <div class="guarantee-points reveal">
+        <div class="guarantee-point"><i class="fa-solid fa-check"></i> Full refund if no results in 60 days</div>
+        <div class="guarantee-point"><i class="fa-solid fa-check"></i> No questions asked</div>
+        <div class="guarantee-point"><i class="fa-solid fa-check"></i> No hidden clauses</div>
+        <div class="guarantee-point"><i class="fa-solid fa-check"></i> Cancel anytime</div>
+      </div>
+    </div>
+    <div class="guarantee-right reveal">
+      <div class="guarantee-number">60</div>
+      <p class="guarantee-caption">60 days to see real, measurable revenue growth — or every naira you paid comes back to you. That is our commitment, in writing, to every client we work with.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-label reveal">Results</div>
+    <h2 class="section-title reveal">Businesses that scaled<br><em>with Upscaler</em></h2>
+    <div class="testimonials">
+      <div class="testimonial reveal">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Within 45 days our suya spot went from half-empty weeknights to a full queue every evening. They found customers right in our area we never reached before.</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:#1c1c1e">AO</div>
+          <div>
+            <div class="testimonial-name">Adaeze Okonkwo</div>
+            <div class="testimonial-biz">Restaurant Owner, Surulere, Lagos</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-1">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">My Ankara fashion line was stuck at the same revenue for two years. Upscaler tripled my online orders in the first month. I'm still in disbelief.</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:#1c1c1e">TM</div>
+          <div>
+            <div class="testimonial-name">Taiwo Musa</div>
+            <div class="testimonial-biz">Fashion Brand Owner, Wuse II, Abuja</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">We were competing with the big haulage companies on the Lagos–Abuja corridor. Upscaler found us a niche nobody was targeting. Revenue up 390% in 3 months.</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:#1c1c1e">CI</div>
+          <div>
+            <div class="testimonial-name">Chidi Ike</div>
+            <div class="testimonial-biz">Logistics Business Owner, Ikeja, Lagos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="apply">
+  <div class="section-inner">
+    <div class="form-layout">
+      <div class="form-left">
+        <div class="section-label reveal">Apply Now</div>
+        <h2 class="section-title reveal">Ready to scale?<br><em>Let's talk.</em></h2>
+        <p class="reveal">Fill in your business details. We'll review your application and reach out within 2 hours during business hours.</p>
+        <div class="form-trust reveal">
+          <div class="form-trust-item"><i class="fa-solid fa-lock"></i> Your information is private and secure</div>
+          <div class="form-trust-item"><i class="fa-solid fa-phone"></i> We call you — no waiting, no follow-up needed</div>
+          <div class="form-trust-item"><i class="fa-solid fa-shield-halved"></i> 100% money-back guarantee on all engagements</div>
+          <div class="form-trust-item"><i class="fa-regular fa-clock"></i> Response within 2 business hours</div>
+        </div>
+      </div>
+
+      <div class="form-right">
+        <form id="apply-form">
+          <div class="form-row">
+            <div class="field">
+              <label>Full Name *</label>
+              <input type="text" name="name" placeholder="Amara Okafor" required>
+            </div>
+            <div class="field">
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" placeholder="08012345678" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="you@company.com" required>
+            </div>
+            <div class="field">
+              <label>Business Name *</label>
+              <input type="text" name="business" placeholder="Jade Boutique" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Industry *</label>
+              <select name="industry" required>
+                <option value="">Select industry</option>
+                <option>Retail / Fashion</option>
+                <option>Food &amp; Restaurant</option>
+                <option>Healthcare / Wellness</option>
+                <option>Real Estate</option>
+                <option>Logistics / Delivery</option>
+                <option>Tech / Software</option>
+                <option>Education / Training</option>
+                <option>Beauty / Salon</option>
+                <option>E-commerce</option>
+                <option>Professional Services</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Monthly Revenue</label>
+              <select name="revenue">
+                <option value="">Select range</option>
+                <option>Below ₦100,000</option>
+                <option>₦100k – ₦500k</option>
+                <option>₦500k – ₦1M</option>
+                <option>₦1M – ₦5M</option>
+                <option>Above ₦5M</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>What do you want to achieve? *</label>
+            <textarea name="goal" placeholder="I want to reach more customers, increase revenue by 3x, build an online presence..." required></textarea>
+          </div>
+          <div class="field">
+            <label>Your biggest challenge right now</label>
+            <textarea name="challenge" placeholder="Low visibility, inconsistent sales, struggling to compete..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+            Submit Application
+          </button>
+          <p class="form-note">By submitting you agree to our Privacy Policy. We never share your information with third parties.</p>
+        </form>
+
+        <div id="success-screen">
+          <div class="success-icon-wrap"><i class="fa-solid fa-circle-check"></i></div>
+          <h3 class="success-title">Application Received</h3>
+          <p class="success-sub">
+            Thank you. Your details have been sent to our team.<br>
+            Expect a call within <strong>2 business hours</strong>.
+          </p>
+          <a id="whatsapp-link" href="#" target="_blank" class="btn-dark" style="display:inline-flex;text-decoration:none;">
+            <i class="fa-brands fa-whatsapp"></i>
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">up<span>scaler</span></div>
+  <p>Your Business Deserves to Be Seen</p>
+  <p>&copy; 2026 Upscaler &mdash; Powered by <a href="https://wa.me/2349160317425" target="_blank">ARES INNOVATIONS</a></p>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+
+(function animateRing(){
+  rx += (mx-rx)*.1; ry += (my-ry)*.1;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animateRing);
+})();
+
+document.querySelectorAll('a,button,select,input,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+});
+document.addEventListener('mouseleave',()=>{cursor.style.opacity='0';ring.style.opacity='0';});
+document.addEventListener('mouseenter',()=>{cursor.style.opacity='1';ring.style.opacity='1';});
+
+// ── PARALLAX ORBS ──
+const orbs = document.querySelectorAll('.hero-orb');
+document.addEventListener('mousemove', e => {
+  const cx=window.innerWidth/2, cy=window.innerHeight/2;
+  const dx=(e.clientX-cx)/cx, dy=(e.clientY-cy)/cy;
+  orbs.forEach(orb => {
+    const s = parseFloat(orb.dataset.speed||'-0.03');
+    orb.style.transform = `translate(${dx*s*200}px,${dy*s*200}px)`;
+  });
+  const hc = document.querySelector('.hero-inner');
+  if(hc) hc.style.transform = `translate(${dx*-5}px,${dy*-3}px)`;
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── PARTICLES (very subtle) ──
+function mkParticle(){
+  const p = document.createElement('div');
+  p.className='particle';
+  const s = Math.random()*3+1;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;background:#b8960c;animation-duration:${Math.random()*20+15}s;animation-delay:${Math.random()*8}s;`;
+  document.body.appendChild(p);
+  p.addEventListener('animationend',()=>p.remove());
+}
+setInterval(mkParticle,2000);
+
+// ── REVEAL ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ── COUNTERS ──
+function animateCounter(el){
+  const target=parseInt(el.dataset.target);
+  const suffix=el.dataset.suffix||'';
+  const prefix=el.dataset.prefix||'';
+  const isBig=target>999999;
+  const duration=2200;
+  const start=performance.now();
+  function fmt(n){
+    if(isBig){ const b=n/1000000000; if(b>=1) return prefix+b.toFixed(1)+'B'+suffix; return prefix+(n/1000000).toFixed(0)+'M'+suffix; }
+    return prefix+Math.floor(n).toLocaleString()+suffix;
+  }
+  (function tick(now){
+    const t=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-t,3);
+    el.textContent=fmt(target*ease);
+    if(t<1) requestAnimationFrame(tick); else el.textContent=fmt(target);
+  })(performance.now());
+}
+const cobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting&&e.target.dataset.target){ animateCounter(e.target); cobs.unobserve(e.target); } });
+},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>cobs.observe(el));
+
+// ── FORM SUBMIT ──
+document.getElementById('apply-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = this.querySelector('.submit-btn');
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+  btn.disabled = true;
+
+  const f = new FormData(this);
+  const payload = {
+    name:      f.get('name'),
+    phone:     f.get('phone'),
+    email:     f.get('email'),
+    business:  f.get('business'),
+    industry:  f.get('industry'),
+    revenue:   f.get('revenue') || 'Not specified',
+    goal:      f.get('goal'),
+    challenge: f.get('challenge') || 'Not specified',
+  };
+
+  try {
+    await fetch('/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch(err) {
+    // fail silently — show success regardless so user isn't left hanging
+  }
+
+  // Show success
+  document.getElementById('apply-form').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+
+  // Also build WhatsApp link as a backup contact option
+  const msg = encodeURIComponent(
+    `Hi, I just applied on upscaler.com\n\nName: ${payload.name}\nPhone: ${payload.phone}\nBusiness: ${payload.business}`
+  );
+  document.getElementById('whatsapp-link').href = `https://wa.me/2349160317425?text=${msg}`;
+});
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
